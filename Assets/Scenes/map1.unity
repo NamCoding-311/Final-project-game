@@ -286,9 +286,9 @@ MonoBehaviour:
   bossPrefab: {fileID: 0}
   bossHealthBar: {fileID: 2108403647}
   bossWarningText: {fileID: 1765048966}
-  nitroBoostSound: {fileID: 0}
-  nitroBoostVolume: 0.9
-  bossRoarSound: {fileID: 8300000, guid: 0870f66974f50b14690b5f2c0416bfd9, type: 3}
+  nitroBoostSound: {fileID: 8300000, guid: e4c608b23e646a74b9b916069aac1670, type: 3}
+  nitroBoostVolume: 0.721
+  bossRoarSound: {fileID: 0}
   bossRoarVolume: 1
   stageAnnouncementText: {fileID: 710596592}
   levelCompleteUI: {fileID: 556532}
@@ -99474,7 +99474,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 40, y: -100}
+  m_AnchoredPosition: {x: 28.800049, y: -133.10999}
   m_SizeDelta: {x: 493.612, y: 96.132}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1523197403

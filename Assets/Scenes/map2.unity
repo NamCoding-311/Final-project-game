@@ -1053,9 +1053,9 @@ MonoBehaviour:
   bossPrefab: {fileID: 0}
   bossHealthBar: {fileID: 2116060385}
   bossWarningText: {fileID: 980682743}
-  nitroBoostSound: {fileID: 8300000, guid: 3daa7066694c94f41a3b0cc7787f4eca, type: 3}
+  nitroBoostSound: {fileID: 8300000, guid: e4c608b23e646a74b9b916069aac1670, type: 3}
   nitroBoostVolume: 0.9
-  bossRoarSound: {fileID: 8300000, guid: 0870f66974f50b14690b5f2c0416bfd9, type: 3}
+  bossRoarSound: {fileID: 0}
   bossRoarVolume: 1
   stageAnnouncementText: {fileID: 727045519}
   levelCompleteUI: {fileID: 719702668}

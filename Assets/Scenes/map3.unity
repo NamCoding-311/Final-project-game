@@ -77451,6 +77451,14 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -4192537344338304719, guid: a200b3ab6de84bf41987f68823b0a045, type: 3}
+    - target: {fileID: 6381308686403065409, guid: f65272b389c6c2c438e4423bd7082a70, type: 3}
+      propertyPath: movement
+      value: 
+      objectReference: {fileID: 840528245173185963}
+    - target: {fileID: 6381308686403065409, guid: f65272b389c6c2c438e4423bd7082a70, type: 3}
+      propertyPath: dashSound
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 7260736734946049795, guid: f65272b389c6c2c438e4423bd7082a70, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.26049012
@@ -77527,6 +77535,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad6f96d954db8624399f38bd914bf5b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunVisualAnimator
+--- !u!114 &840528245173185963 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1599029480375114829, guid: f65272b389c6c2c438e4423bd7082a70, type: 3}
+  m_PrefabInstance: {fileID: 840528245173185961}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b526b7f5d6e5c04da31dd833a2b4a76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player3LaneMovement
 --- !u!1001 &6907977229253981388
 PrefabInstance:
   m_ObjectHideFlags: 0

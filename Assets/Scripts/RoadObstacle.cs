@@ -78,8 +78,8 @@ public class RoadObstacle : MonoBehaviour
             if (movement != null && movement.IsDashing())
             {
                 // Rung nhẹ cực nhanh báo hiệu cú húc uy lực
-                CameraFollow cf = Object.FindAnyObjectByType<CameraFollow>();
-                if (cf != null) cf.TriggerShake(0.12f, 0.15f);
+                CameraFollow cf = CameraFollow.Instance != null ? CameraFollow.Instance : Object.FindAnyObjectByType<CameraFollow>();
+                if (cf != null) cf.TriggerShake(0.12f, 0.18f);
 
                 HandleHitEffect(new Vector2(10f, Random.Range(3f, 7f)));
                 return;
@@ -93,11 +93,25 @@ public class RoadObstacle : MonoBehaviour
                 movement.SetSpeed(Mathf.Max(minSpeedAfterHit, currentSpeed - penalty));
             }
 
-            // Rung lắc camera cho vật cản Nặng (Heavy)
-            if (enableCameraShake && obstacleWeight == ObstacleWeight.Heavy)
+            // Rung lắc camera phân tầng theo độ nặng của chướng ngại vật
+            if (enableCameraShake)
             {
-                CameraFollow cf = Object.FindAnyObjectByType<CameraFollow>();
-                if (cf != null) cf.TriggerShake(shakeDuration, shakeMagnitude);
+                CameraFollow cf = CameraFollow.Instance != null ? CameraFollow.Instance : Object.FindAnyObjectByType<CameraFollow>();
+                if (cf != null)
+                {
+                    if (obstacleWeight == ObstacleWeight.Heavy)
+                    {
+                        cf.TriggerShake(shakeDuration, shakeMagnitude); // Rung mạnh khi đâm vật cản nặng (xác xe, xe tải, cột điện, bê tông)
+                    }
+                    else if (obstacleWeight == ObstacleWeight.Medium)
+                    {
+                        cf.TriggerShake(shakeDuration * 0.75f, shakeMagnitude * 0.65f); // Rung giật vừa phải khi đâm thùng phuy, bao cát, thùng hàng
+                    }
+                    else if (obstacleWeight == ObstacleWeight.Light)
+                    {
+                        cf.TriggerShake(shakeDuration * 0.45f, shakeMagnitude * 0.35f); // Rung nhẹ khi đâm rào nhựa, pallet
+                    }
+                }
             }
 
             // Hiệu ứng vật thể bị đâm văng
