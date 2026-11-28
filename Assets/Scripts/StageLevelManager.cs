@@ -255,6 +255,13 @@ public class StageLevelManager : MonoBehaviour
         if (parallaxBackground == null) parallaxBackground = FindAnyObjectByType<InfiniteParallaxBackground>();
         if (levelCompleteUI == null) levelCompleteUI = FindAnyObjectByType<LevelCompleteUI>();
 
+        // Vô hiệu hóa toàn bộ các cọc FinishPoint tĩnh cũ trên đường để người chơi bắt buộc phải vượt đủ 3 chặng & hạ Boss cuối mới thắng
+        FinishPoint[] legacyFinishPoints = FindObjectsByType<FinishPoint>(FindObjectsSortMode.None);
+        foreach (var fp in legacyFinishPoints)
+        {
+            if (fp != null) fp.gameObject.SetActive(false);
+        }
+
         if (_cutsceneAudioSource == null)
         {
             _cutsceneAudioSource = GetComponent<AudioSource>();
@@ -704,6 +711,12 @@ public class StageLevelManager : MonoBehaviour
     {
         if (_currentState != LevelState.OnFootDefense) return;
 
+        // Nếu đang ở chặng đánh Boss, chỉ hoàn thành khi chính Boss bị tiêu diệt (HandleBossDied), không tính quái lẻ
+        if (_currentStageIndex >= 0 && _currentStageIndex < stages.Length && stages[_currentStageIndex].isBossStage)
+        {
+            return;
+        }
+
         _remainingWaveZombies = Mathf.Max(0, _remainingWaveZombies - 1);
         UpdateWaveCountAnnouncement();
 
@@ -801,7 +814,10 @@ public class StageLevelManager : MonoBehaviour
             cameraFollow.TriggerShake(duration: 2.5f, magnitude: 0.08f);
         }
 
-        PlayCutsceneAudio(nitroBoostSound, "Assets/sound eff/charge.mp3", nitroBoostVolume);
+        if (nitroBoostSound != null)
+        {
+            PlayCutsceneAudio(nitroBoostSound, null, nitroBoostVolume);
+        }
 
         // 2. Xe tăng tốc Nitro phóng vút qua
         if (_playerMovement != null)

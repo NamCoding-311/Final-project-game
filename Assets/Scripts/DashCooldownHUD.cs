@@ -241,11 +241,11 @@ public class DashCooldownHUD : MonoBehaviour
             {
                 if (isDashing)
                 {
-                    _statusText.text = "<color=#FFFF00>⚡ BOOSTING! ⚡</color>";
+                    _statusText.text = "<color=#FFFF00>>> BOOSTING! <<</color>";
                 }
                 else if (isReady)
                 {
-                    _statusText.text = "<color=#FFAA00>★ NITRO READY [SHIFT] ★</color>";
+                    _statusText.text = "<color=#FFAA00>NITRO READY [SHIFT]</color>";
                 }
                 else
                 {

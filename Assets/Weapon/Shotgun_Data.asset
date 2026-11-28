@@ -21,9 +21,19 @@ MonoBehaviour:
   isAutomatic: 0
   shootSound: {fileID: 8300000, guid: a71854d55202c714aba9461fe079a809, type: 3}
   shootSoundVolume: 0.65
-  weaponSprite: {fileID: 21300000, guid: a90ead323ecb25b4dbe2af219c8eaf1e, type: 3}
+  weaponSprite: {fileID: 3373349319522097085, guid: 40bd146d051a0334ea869cad78b2bbd9, type: 3}
   weaponColor: {r: 1, g: 1, b: 1, a: 1}
-  shootAnimationFrames: []
-  animationFps: 28
-  firePointOffset: {x: 0.65, y: 0.05}
-  recoilDistance: 0.12
+  shootAnimationFrames:
+  - {fileID: 7100000000000009600, guid: b84e24247bf9ec147854adf482ba9678, type: 3}
+  - {fileID: 7100000000000009601, guid: b84e24247bf9ec147854adf482ba9678, type: 3}
+  - {fileID: 7100000000000009602, guid: b84e24247bf9ec147854adf482ba9678, type: 3}
+  - {fileID: 7100000000000009603, guid: b84e24247bf9ec147854adf482ba9678, type: 3}
+  - {fileID: 7100000000000009604, guid: b84e24247bf9ec147854adf482ba9678, type: 3}
+  - {fileID: 7100000000000009605, guid: b84e24247bf9ec147854adf482ba9678, type: 3}
+  - {fileID: 7100000000000009606, guid: b84e24247bf9ec147854adf482ba9678, type: 3}
+  - {fileID: 7100000000000009607, guid: b84e24247bf9ec147854adf482ba9678, type: 3}
+  - {fileID: 7100000000000009608, guid: b84e24247bf9ec147854adf482ba9678, type: 3}
+  - {fileID: 7100000000000009609, guid: b84e24247bf9ec147854adf482ba9678, type: 3}
+  animationFps: 22
+  firePointOffset: {x: 0.45, y: 0.05}
+  recoilDistance: 0.09

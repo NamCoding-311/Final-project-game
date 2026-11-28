@@ -3733,14 +3733,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9, g: 0.9, b: 0.95, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9ab0f29515ec6cd47b47e6b63e427b5d, type: 3}
+  m_Sprite: {fileID: 1216985498090631246, guid: ff1b62401048c5d47a60d856028491ab, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -3808,14 +3808,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9, g: 0.9, b: 0.95, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a90ead323ecb25b4dbe2af219c8eaf1e, type: 3}
+  m_Sprite: {fileID: 3373349319522097085, guid: 40bd146d051a0334ea869cad78b2bbd9, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -8403,8 +8403,8 @@ MonoBehaviour:
   hpCost: 500
   gunCost: 750
   dashCost: 400
-  seedDemoCashOnce: 1
-  demoCashAmount: 10000
+  seedDemoCashOnce: 0
+  demoCashAmount: 0
   vehiclePreviewImage: {fileID: 281797378}
   vehiclePreviewSprites:
   - {fileID: -2944532353220368884, guid: 3641536a0371bc1448b3dbb349de7db1, type: 3}

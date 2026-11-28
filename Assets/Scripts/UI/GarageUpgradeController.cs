@@ -16,8 +16,8 @@ public class GarageUpgradeController : MonoBehaviour
     [SerializeField] private int hpCost = 500;
     [SerializeField] private int gunCost = 750;
     [SerializeField] private int dashCost = 400;
-    [SerializeField] private bool seedDemoCashOnce = true;
-    [SerializeField] private int demoCashAmount = 10000;
+    [SerializeField] private bool seedDemoCashOnce = false;
+    [SerializeField] private int demoCashAmount = 0;
     [Header("Garage Vehicle Preview")]
     [SerializeField] private Image vehiclePreviewImage;
     [SerializeField] private Sprite[] vehiclePreviewSprites;
@@ -227,7 +227,8 @@ public class GarageUpgradeController : MonoBehaviour
 
     private void SeedDemoCashIfNeeded()
     {
-        if (!seedDemoCashOnce || PlayerPrefs.GetInt(DemoCashSeededKey, 0) != 0) return;
+        // Người chơi bắt đầu từ 0$, tắt tự động cộng tiền Demo khi vào Garage.
+        if (!seedDemoCashOnce || demoCashAmount <= 0 || PlayerPrefs.GetInt(DemoCashSeededKey, 0) != 0) return;
 
         PlayerPrefs.SetInt(GameRewardManager.PREF_PLAYER_CASH, Mathf.Max(0, demoCashAmount));
         PlayerPrefs.SetInt(GameRewardManager.PREF_TOTAL_COINS, Mathf.Max(0, demoCashAmount));
@@ -386,7 +387,7 @@ public class GarageUpgradeController : MonoBehaviour
         if (GameRewardManager.Instance != null)
             return GameRewardManager.Instance.SpendCash(amount, $"Garage {reason}");
 
-        int cash = PlayerPrefs.GetInt(GameRewardManager.PREF_PLAYER_CASH, 2500);
+        int cash = PlayerPrefs.GetInt(GameRewardManager.PREF_PLAYER_CASH, 0);
         if (cash < amount) return false;
         cash -= amount;
         PlayerPrefs.SetInt(GameRewardManager.PREF_PLAYER_CASH, cash);
@@ -440,6 +441,6 @@ public class GarageUpgradeController : MonoBehaviour
     {
         return GameRewardManager.Instance != null
             ? GameRewardManager.Instance.GetCurrentCash()
-            : PlayerPrefs.GetInt(GameRewardManager.PREF_PLAYER_CASH, 2500);
+            : PlayerPrefs.GetInt(GameRewardManager.PREF_PLAYER_CASH, 0);
     }
 }

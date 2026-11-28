@@ -61,17 +61,34 @@ public static class GameSaveManager
         return PlayerPrefs.GetInt(PREF_RESUME_FLAG, 0) == 1;
     }
 
-    // Xóa sạch tiến trình khi người chơi bấm New Game
+    // Xóa sạch toàn bộ tiến trình, nâng cấp, vũ khí và đưa tiền về 0$ khi bắt đầu lại (New Game)
     public static void ClearSaveData()
     {
+        // 1. Xóa Checkpoint & đưa về Map 1 Chặng 1
         PlayerPrefs.SetInt(PREF_HAS_SAVED_PROGRESS, 0);
         PlayerPrefs.SetInt(PREF_RESUME_FLAG, 0);
         PlayerPrefs.SetInt(PREF_SAVED_STAGE_PREFIX + "map1", 0);
         PlayerPrefs.SetInt(PREF_SAVED_STAGE_PREFIX + "map2", 0);
         PlayerPrefs.SetInt(PREF_SAVED_STAGE_PREFIX + "map3", 0);
         PlayerPrefs.SetString(PREF_LAST_LEVEL, "map1");
+
+        // 2. Đưa mở khóa màn chơi (Sector / Xe) về mốc ban đầu (chỉ mở Map 1)
+        PlayerPrefs.SetInt("MaxUnlockedSector", 1);
+
+        // 3. Đưa toàn bộ cấp nâng cấp Garage (HP, Súng, Dash) về 0 và khóa cờ tiền Demo
+        PlayerPrefs.SetInt(GarageUpgradeController.HpLevelKey, 0);
+        PlayerPrefs.SetInt(GarageUpgradeController.GunLevelKey, 0);
+        PlayerPrefs.SetInt(GarageUpgradeController.DashLevelKey, 0);
+        PlayerPrefs.SetInt("GarageDemoCashSeeded", 1);
+
+        // 4. Đưa kho súng Armory về khẩu lục mặc định ban đầu (Pistol)
+        CampaignWeaponProgress.ResetAllWeapons();
+
+        // 5. Đưa ví tiền người chơi về đúng 0$
+        GameRewardManager.ResetCashToZero();
+
         PlayerPrefs.Save();
-        Debug.Log("[GameSaveManager] Save progress cleared for New Game.");
+        Debug.Log("[GameSaveManager] Full reset complete: Progress, upgrades, weapons, and cash reset to 0.");
     }
 
     // Chuỗi văn bản mô tả tiến trình hiển thị trên Main Menu

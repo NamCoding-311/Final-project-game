@@ -5,7 +5,7 @@ using UnityEngine;
 // Hiệu ứng Hình ảnh & Âm thanh chuyên biệt cho cú Dash của xe (Nhóm 1):
 // 1. Ghost Trail / Tàn ảnh bóng ma mờ dần xé gió phía sau xe.
 // 2. Nitro Flame & Smoke: Tia lửa khói phụt ra từ ống xả khi kích hoạt Dash.
-// 3. Audio Feedback: Tiếng gầm rú nitro (charge.mp3) và tiếng va đập nghiền nát (ram impact).
+// 3. Audio Feedback: Hỗ trợ âm thanh Dash tùy chọn và tiếng va đập nghiền nát (ram impact).
 // 4. Kinetic Shockwave: Vòng sóng xung kích va chạm khi đâm chết Zombie lúc Dash.
 public class VehicleDashFeedback : MonoBehaviour
 {
@@ -78,10 +78,8 @@ public class VehicleDashFeedback : MonoBehaviour
     private void LoadDefaultAudio()
     {
 #if UNITY_EDITOR
-        if (dashSound == null)
-        {
-            dashSound = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/sound eff/charge.mp3");
-        }
+        // Không tự động nạp charge.mp3 (tiếng gầm của quái Charger) cho Dash của xe.
+        // Nếu muốn gắn tiếng nitro riêng, kéo trực tiếp AudioClip vào ô dashSound trên Inspector.
         if (ramImpactSound == null)
         {
             ramImpactSound = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/sound eff/shotgun.mp3");

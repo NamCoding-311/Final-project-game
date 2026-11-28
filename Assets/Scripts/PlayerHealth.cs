@@ -41,6 +41,11 @@ public class PlayerHealth : MonoBehaviour
 
     private void Start()
     {
+        if (hpText == null && hpBar != null)
+        {
+            hpText = hpBar.GetComponentInChildren<TextMeshProUGUI>(true);
+        }
+
         // Gara HP upgrades persist between scenes and apply before the health bar initializes.
         maxHP += Mathf.Max(0, PlayerPrefs.GetInt(GarageUpgradeController.HpLevelKey, 0)) * 25;
         _currentHP = maxHP;
@@ -99,7 +104,12 @@ public class PlayerHealth : MonoBehaviour
     {
         if (hpBar != null)
         {
-            hpBar.value = (float)_currentHP / maxHP;
+            hpBar.value = maxHP > 0 ? (float)_currentHP / maxHP : 0f;
+
+            if (hpText == null)
+            {
+                hpText = hpBar.GetComponentInChildren<TextMeshProUGUI>(true);
+            }
         }
 
         if (hpText != null)

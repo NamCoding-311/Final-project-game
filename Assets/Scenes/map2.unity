@@ -36794,7 +36794,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1339522073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37146,7 +37146,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHP: 100
   hpBar: {fileID: 458453127}
-  hpText: {fileID: 0}
+  hpText: {fileID: 458453163}
   distanceTracker: {fileID: 719702667}
   gameOverPanel: {fileID: 0}
   damageReduction: 0
@@ -38116,7 +38116,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78bf6d8e774c99146bcdb9c7dda128fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameRewardManager
-  initialCash: 2500
+  initialCash: 0
 --- !u!4 &1754983059
 Transform:
   m_ObjectHideFlags: 0
@@ -38188,6 +38188,10 @@ PrefabInstance:
       propertyPath: hpBar
       value: 
       objectReference: {fileID: 1337719885}
+    - target: {fileID: 2381315871009996159, guid: f65272b389c6c2c438e4423bd7082a70, type: 3}
+      propertyPath: hpText
+      value: 
+      objectReference: {fileID: 1337719933}
     - target: {fileID: 2381315871009996159, guid: f65272b389c6c2c438e4423bd7082a70, type: 3}
       propertyPath: gameOverPanel
       value: 

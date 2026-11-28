@@ -14,10 +14,28 @@ public class FinishPoint : MonoBehaviour
             levelCompleteUI = FindAnyObjectByType<LevelCompleteUI>();
     }
 
+    private void Start()
+    {
+        // Nếu màn chơi đang dùng hệ thống nhiều chặng & Boss (StageLevelManager),
+        // vô hiệu hóa FinishPoint tĩnh giữa đường để tránh tự thắng sớm trước khi đánh xong Boss.
+        StageLevelManager stageMgr = FindAnyObjectByType<StageLevelManager>();
+        if (stageMgr != null && stageMgr.enabled)
+        {
+            gameObject.SetActive(false);
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (hasTriggered || !other.CompareTag(playerTag))
             return;
+
+        StageLevelManager stageMgr = FindAnyObjectByType<StageLevelManager>();
+        if (stageMgr != null && stageMgr.enabled)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
 
         if (levelCompleteUI == null)
         {

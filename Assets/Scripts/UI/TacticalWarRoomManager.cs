@@ -507,7 +507,7 @@ public class TacticalWarRoomManager : MonoBehaviour
     {
         int cash = GameRewardManager.Instance != null 
             ? GameRewardManager.Instance.GetCurrentCash() 
-            : PlayerPrefs.GetInt(PREF_PLAYER_CASH, 2500);
+            : PlayerPrefs.GetInt(PREF_PLAYER_CASH, 0);
 
         if (cashDisplayTopText != null)
         {

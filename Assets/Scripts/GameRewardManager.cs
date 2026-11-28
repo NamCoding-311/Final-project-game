@@ -36,7 +36,7 @@ public class GameRewardManager : MonoBehaviour
     public static event Action<int> OnCashChanged;
 
     [Header("Starting Economy")]
-    [SerializeField] private int initialCash = 2500;
+    [SerializeField] private int initialCash = 0;
 
     // Chi tiết thưởng Đấu trường (Arena Survival)
     [System.Serializable]
@@ -97,7 +97,15 @@ public class GameRewardManager : MonoBehaviour
 
     public int GetCurrentCash()
     {
-        return PlayerPrefs.GetInt(PREF_PLAYER_CASH, initialCash);
+        return PlayerPrefs.GetInt(PREF_PLAYER_CASH, 0);
+    }
+
+    public static void ResetCashToZero()
+    {
+        PlayerPrefs.SetInt(PREF_PLAYER_CASH, 0);
+        PlayerPrefs.SetInt(PREF_TOTAL_COINS, 0);
+        PlayerPrefs.Save();
+        OnCashChanged?.Invoke(0);
     }
 
     public void AddCash(int amount, string reason = "")

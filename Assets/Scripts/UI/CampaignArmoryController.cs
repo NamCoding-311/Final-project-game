@@ -43,6 +43,17 @@ public static class CampaignWeaponProgress
         PlayerPrefs.SetString(EquippedWeaponKey, weaponId);
         PlayerPrefs.Save();
     }
+
+    public static void ResetAllWeapons()
+    {
+        string[] allWeaponIds = { "Piston_Data", "Revolver_Data", "MP5_Data", "Shotgun_Data", "AR_Data", "Sniper_Data", "Bazooka_Data", "Molotov_Data" };
+        foreach (string id in allWeaponIds)
+        {
+            PlayerPrefs.DeleteKey(UnlockKeyPrefix + id);
+        }
+        PlayerPrefs.SetString(EquippedWeaponKey, DefaultWeaponId);
+        PlayerPrefs.Save();
+    }
 }
 
 /// <summary>
@@ -231,7 +242,7 @@ public class CampaignArmoryController : MonoBehaviour
     {
         return GameRewardManager.Instance != null
             ? GameRewardManager.Instance.GetCurrentCash()
-            : PlayerPrefs.GetInt(GameRewardManager.PREF_PLAYER_CASH, 2500);
+            : PlayerPrefs.GetInt(GameRewardManager.PREF_PLAYER_CASH, 0);
     }
 
     private static bool TrySpendCash(int amount, string reason)
@@ -239,7 +250,7 @@ public class CampaignArmoryController : MonoBehaviour
         if (GameRewardManager.Instance != null)
             return GameRewardManager.Instance.SpendCash(amount, reason);
 
-        int cash = PlayerPrefs.GetInt(GameRewardManager.PREF_PLAYER_CASH, 2500);
+        int cash = PlayerPrefs.GetInt(GameRewardManager.PREF_PLAYER_CASH, 0);
         if (cash < amount) return false;
         cash -= amount;
         PlayerPrefs.SetInt(GameRewardManager.PREF_PLAYER_CASH, cash);
