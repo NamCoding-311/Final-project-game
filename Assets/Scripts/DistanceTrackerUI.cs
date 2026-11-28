@@ -34,6 +34,8 @@ public class DistanceTrackerUI : MonoBehaviour
     [SerializeField] private Button lobbyButton;
 
     private float _startX;
+    private float _pendingStartOffset = 0f;
+    private bool _hasCustomStartOffset = false;
     private float _currentDistance;
     private int _zombieKillCount;
     private Player3LaneMovement _playerMovement;
@@ -62,7 +64,8 @@ public class DistanceTrackerUI : MonoBehaviour
 
         if (playerTransform != null)
         {
-            _startX = playerTransform.position.x;
+            _startX = playerTransform.position.x - (_hasCustomStartOffset ? _pendingStartOffset : 0f);
+            if (_hasCustomStartOffset) _currentDistance = _pendingStartOffset;
             _playerMovement = playerTransform.GetComponent<Player3LaneMovement>();
         }
 
@@ -87,10 +90,19 @@ public class DistanceTrackerUI : MonoBehaviour
     // Thiết lập độ lệch cự ly ban đầu khi tiếp tục từ điểm lưu Checkpoint
     public void SetStartingOffset(float offsetDistance)
     {
+        _pendingStartOffset = Mathf.Max(0f, offsetDistance);
+        _hasCustomStartOffset = true;
+
+        if (playerTransform == null)
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player != null) playerTransform = player.transform;
+        }
+
         if (playerTransform != null)
         {
-            _startX = playerTransform.position.x - offsetDistance;
-            _currentDistance = Mathf.Max(0f, offsetDistance);
+            _startX = playerTransform.position.x - _pendingStartOffset;
+            _currentDistance = _pendingStartOffset;
         }
     }
 

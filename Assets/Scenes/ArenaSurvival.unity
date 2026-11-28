@@ -21449,11 +21449,13 @@ MonoBehaviour:
     lockButtonText: {fileID: 1107847094}
   baseRerollCost: 15
   availableWeapons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 11400000, guid: 5a90003f3d4312a45b22c06fae775c70, type: 2}
-  - {fileID: 11400000, guid: 6c4d4d940172f0842b9c4b2608e311ff, type: 2}
-  - {fileID: 11400000, guid: a78882d1d1f5cd748b23b090cc80a242, type: 2}
-  - {fileID: 11400000, guid: 82e9fd30d8269aa4093630d03f11dda3, type: 2}
-  - {fileID: 11400000, guid: af2a494ba56fc434690de3afcf51f5d2, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!114 &630596413
 MonoBehaviour:
   m_ObjectHideFlags: 0

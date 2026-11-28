@@ -35,6 +35,8 @@ public class ProgressBarUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI progressPercentText;
 
     private float _startX;
+    private float _pendingStartOffset = 0f;
+    private bool _hasCustomStartOffset = false;
     private bool _flag1Triggered = false;
     private bool _flag2Triggered = false;
     private bool _skullTriggered = false;
@@ -52,24 +54,40 @@ public class ProgressBarUI : MonoBehaviour
         AutoDetectStageDistances();
         PositionCheckpointMarkers();
 
+        float initProgress = _hasCustomStartOffset
+            ? Mathf.Clamp01(_pendingStartOffset / Mathf.Max(1f, totalLevelDistance))
+            : 0f;
+
         if (fillImage != null)
         {
             fillImage.type = Image.Type.Filled;
             fillImage.fillMethod = Image.FillMethod.Horizontal;
             fillImage.fillOrigin = (int)Image.OriginHorizontal.Left;
-            fillImage.fillAmount = 0f;
+            fillImage.fillAmount = initProgress;
         }
 
-        UpdateMarkerPositions(0f);
+        UpdateMarkerPositions(initProgress);
     }
 
     // Thiết lập độ lệch cự ly ban đầu khi tiếp tục từ điểm lưu Checkpoint
     public void SetStartingOffset(float offsetDistance)
     {
+        _pendingStartOffset = Mathf.Max(0f, offsetDistance);
+        _hasCustomStartOffset = true;
+
+        if (playerTransform == null)
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player != null) playerTransform = player.transform;
+        }
+
+        AutoDetectStageDistances();
+        PositionCheckpointMarkers();
+
         if (playerTransform != null)
         {
-            _startX = playerTransform.position.x - offsetDistance;
-            float progress = Mathf.Clamp01(offsetDistance / Mathf.Max(1f, totalLevelDistance));
+            _startX = playerTransform.position.x - _pendingStartOffset;
+            float progress = Mathf.Clamp01(_pendingStartOffset / Mathf.Max(1f, totalLevelDistance));
             if (fillImage != null) fillImage.fillAmount = progress;
             UpdateMarkerPositions(progress);
         }
@@ -140,7 +158,7 @@ public class ProgressBarUI : MonoBehaviour
 
         if (playerTransform != null)
         {
-            _startX = playerTransform.position.x;
+            _startX = playerTransform.position.x - (_hasCustomStartOffset ? _pendingStartOffset : 0f);
         }
     }
 
@@ -157,21 +175,15 @@ public class ProgressBarUI : MonoBehaviour
                 {
                     stage1Distance = stages[0].stageDistance;
                     stage2Distance = stages[1].stageDistance;
-                    totalLevelDistance = stages[2].stageDistance;
+                    totalLevelDistance = stages[stages.Length - 1].stageDistance;
+                    if (flag2Marker != null) flag2Marker.gameObject.SetActive(true);
                 }
                 else if (stages.Length == 2)
                 {
                     stage1Distance = stages[0].stageDistance;
                     stage2Distance = stages[1].stageDistance;
-                    var finish = FindAnyObjectByType<FinishPoint>();
-                    if (finish != null && playerTransform != null)
-                    {
-                        totalLevelDistance = Mathf.Max(stage2Distance + 100f, finish.transform.position.x - _startX);
-                    }
-                    else if (totalLevelDistance <= stage2Distance)
-                    {
-                        totalLevelDistance = 550f;
-                    }
+                    totalLevelDistance = stages[1].stageDistance;
+                    if (flag2Marker != null) flag2Marker.gameObject.SetActive(false);
                 }
             }
         }

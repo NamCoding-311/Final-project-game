@@ -2158,15 +2158,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProgressBarUI
   playerTransform: {fileID: 549934289}
-  totalLevelDistance: 550
+  totalLevelDistance: 700
   fillImage: {fileID: 888981021}
   fillContainerRect: {fileID: 1644036428}
   IconHeadMarker: {fileID: 2109889091}
   flag1Marker: {fileID: 1535346532}
   flag2Marker: {fileID: 1683704458}
   skullMarker: {fileID: 2066075210}
-  stage1Distance: 50
-  stage2Distance: 320
+  stage1Distance: 350
+  stage2Distance: 700
   progressPercentText: {fileID: 0}
 --- !u!1 &431920558
 GameObject:
@@ -37162,8 +37162,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 762476eeae240e349812152ffef1ef06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
-  currentWeapon: {fileID: 11400000, guid: 5a90003f3d4312a45b22c06fae775c70, type: 2}
-  campaignWeaponCatalog: []
+  currentWeapon: {fileID: 0}
+  campaignWeaponCatalog:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 11400000, guid: 5a90003f3d4312a45b22c06fae775c70, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
   gunHolder: {fileID: 1304801220}
   firePoint: {fileID: 926538970}
   gunSpriteRenderer: {fileID: 1304801219}

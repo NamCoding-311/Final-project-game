@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 10.43, y: 0.62, z: 0}
-  m_LocalScale: {x: 4.0886, y: 4.0886, z: 4.0886}
+  m_LocalScale: {x: 5.8, y: 5.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -137,7 +137,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.44, y: 0.18}
+  m_Size: {x: 0.42, y: 0.1}
   m_EdgeRadius: 0
 --- !u!114 &1745898399855550320
 MonoBehaviour:

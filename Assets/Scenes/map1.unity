@@ -97636,9 +97636,21 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7810252268856766645, guid: 6adc446184ae89140af7ca0d537ef288, type: 3}
+      propertyPath: stage1Distance
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 7810252268856766645, guid: 6adc446184ae89140af7ca0d537ef288, type: 3}
+      propertyPath: stage2Distance
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 7810252268856766645, guid: 6adc446184ae89140af7ca0d537ef288, type: 3}
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 227675238}
+    - target: {fileID: 7810252268856766645, guid: 6adc446184ae89140af7ca0d537ef288, type: 3}
+      propertyPath: totalLevelDistance
+      value: 1000
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3897491383996754578, guid: 6adc446184ae89140af7ca0d537ef288, type: 3}
