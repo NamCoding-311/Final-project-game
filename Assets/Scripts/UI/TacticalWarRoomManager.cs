@@ -125,20 +125,6 @@ public class TacticalWarRoomManager : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        // Phím tắt tiện lợi cho nhà phát triển test mở khóa: bấm U để mở full màn
-        if (Input.GetKeyDown(KeyCode.U))
-        {
-            _maxUnlockedSector = sectors.Length;
-            PlayerPrefs.SetInt(PREF_UNLOCKED_SECTOR, _maxUnlockedSector);
-            PlayerPrefs.Save();
-            RefreshPinsState();
-            SelectSector(_selectedSectorIndex);
-            Debug.Log("[TacticalWarRoom] Dev cheat: All sectors unlocked!");
-        }
-    }
-
     // Khởi tạo thông số chuẩn của 3 Sector nếu chưa có trong Inspector
     private void InitializeDefaultSectors()
     {
@@ -364,7 +350,7 @@ public class TacticalWarRoomManager : MonoBehaviour
         }
 
         // 6. Trạng thái Mở khóa & Nút Xuất kích
-        bool isUnlocked = (sector.sectorIndex <= _maxUnlockedSector);
+        bool isUnlocked = (sector.sectorIndex == _maxUnlockedSector);
         if (deployButton != null)
         {
             deployButton.interactable = isUnlocked;
@@ -384,7 +370,7 @@ public class TacticalWarRoomManager : MonoBehaviour
 
         for (int i = 0; i < mapPinButtons.Length; i++)
         {
-            bool isUnlocked = (i + 1 <= _maxUnlockedSector);
+            bool isUnlocked = (i + 1 == _maxUnlockedSector);
             bool isCleared = (i + 1 < _maxUnlockedSector);
             bool isSelected = (i == _selectedSectorIndex);
 
@@ -443,7 +429,7 @@ public class TacticalWarRoomManager : MonoBehaviour
     public void OnDeployClicked()
     {
         MissionSectorInfo sector = sectors[_selectedSectorIndex];
-        if (sector.sectorIndex > _maxUnlockedSector) return;
+        if (sector.sectorIndex != _maxUnlockedSector) return;
 
         StartCoroutine(DeploySequence(sector.sceneToLoad));
     }
@@ -537,9 +523,11 @@ public class TacticalWarRoomManager : MonoBehaviour
         int currentMax = PlayerPrefs.GetInt(PREF_UNLOCKED_SECTOR, 1);
         if (completedSectorIndex >= currentMax && completedSectorIndex < 3)
         {
-            PlayerPrefs.SetInt(PREF_UNLOCKED_SECTOR, completedSectorIndex + 1);
+            int nextSector = completedSectorIndex + 1;
+            PlayerPrefs.SetInt(PREF_UNLOCKED_SECTOR, nextSector);
+            GameSaveManager.ResetGarageAndCampaignWeapons();
             PlayerPrefs.Save();
-            Debug.Log($"[TacticalWarRoom] Sector {completedSectorIndex + 1} unlocked!");
+            Debug.Log($"[TacticalWarRoom] Sector {nextSector} unlocked; previous vehicle, garage upgrades, and campaign weapons reset.");
         }
     }
 }

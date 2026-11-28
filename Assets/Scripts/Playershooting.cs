@@ -10,6 +10,8 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] private WeaponData currentWeapon;
     [Tooltip("Danh sách súng dùng để tự nạp khẩu súng đã trang bị trong Garage Armory khi xuống xe.")]
     [SerializeField] private List<WeaponData> campaignWeaponCatalog = new List<WeaponData>();
+    [Tooltip("Danh sách súng xe theo thứ tự nâng cấp Garage. Tách biệt với Armory súng cầm tay.")]
+    [SerializeField] private List<WeaponData> vehicleUpgradeWeaponCatalog = new List<WeaponData>();
 
     [Header("Gun Transforms")]
     // Transform của tay cầm/báng súng (xoay quanh điểm này)
@@ -68,7 +70,14 @@ public class PlayerShooting : MonoBehaviour
     private void Start()
     {
         _cam = Camera.main;
-        ApplyEquippedCampaignWeaponIfOnFoot();
+        if (GetComponent<OnFootPlayerController>() != null)
+        {
+            ApplyEquippedCampaignWeaponIfOnFoot();
+        }
+        else
+        {
+            ApplyGarageVehicleWeaponUpgrade();
+        }
 
         if (shootAudioSource == null)
         {
@@ -145,6 +154,19 @@ public class PlayerShooting : MonoBehaviour
                 return;
             }
         }
+    }
+
+    private void ApplyGarageVehicleWeaponUpgrade()
+    {
+        if (vehicleUpgradeWeaponCatalog == null || vehicleUpgradeWeaponCatalog.Count == 0) return;
+        int upgradeLevel = Mathf.Clamp(
+            PlayerPrefs.GetInt(GarageUpgradeController.GunLevelKey, 0),
+            0,
+            vehicleUpgradeWeaponCatalog.Count);
+        if (upgradeLevel == 0) return; // Keep the vehicle's default pistol.
+
+        WeaponData upgradedWeapon = vehicleUpgradeWeaponCatalog[upgradeLevel - 1];
+        if (upgradedWeapon != null) currentWeapon = upgradedWeapon;
     }
 
     private void Update()
@@ -289,8 +311,7 @@ public class PlayerShooting : MonoBehaviour
             if (bulletScript != null)
             {
                 bulletScript.SetDirection(finalDir);
-                int garageBonusDamage = Mathf.Max(0, PlayerPrefs.GetInt(GarageUpgradeController.GunLevelKey, 0)) * 2;
-                bulletScript.SetDamage(currentWeapon.damage + garageBonusDamage);
+                bulletScript.SetDamage(currentWeapon.damage);
 
                 // Truyền vận tốc hiện tại của xe để đạn bay cộng hưởng theo đà xe
                 Player3LaneMovement movement = GetComponent<Player3LaneMovement>();

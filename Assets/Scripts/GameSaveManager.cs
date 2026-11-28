@@ -61,6 +61,18 @@ public static class GameSaveManager
         return PlayerPrefs.GetInt(PREF_RESUME_FLAG, 0) == 1;
     }
 
+    // Called only when a campaign map is completed and the next one unlocks.
+    // Progression keeps one active sector; old sector vehicles and their upgrades
+    // are no longer available in the next deployment.
+    public static void ResetGarageAndCampaignWeapons()
+    {
+        PlayerPrefs.SetInt(GarageUpgradeController.HpLevelKey, 0);
+        PlayerPrefs.SetInt(GarageUpgradeController.GunLevelKey, 0);
+        PlayerPrefs.SetInt(GarageUpgradeController.DashLevelKey, 0);
+        CampaignWeaponProgress.ResetAllWeapons();
+        PlayerPrefs.Save();
+    }
+
     // Xóa sạch toàn bộ tiến trình, nâng cấp, vũ khí và đưa tiền về 0$ khi bắt đầu lại (New Game)
     public static void ClearSaveData()
     {

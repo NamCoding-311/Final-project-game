@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -13,6 +14,7 @@ public class GarageUpgradeController : MonoBehaviour
     [SerializeField] private RectTransform upgradePanel;
     [SerializeField] private TMP_Text cashText;
     [SerializeField] private int maxUpgradeLevel = 5;
+    [SerializeField] private List<WeaponData> vehicleUpgradeWeapons = new List<WeaponData>();
     [SerializeField] private int hpCost = 500;
     [SerializeField] private int gunCost = 750;
     [SerializeField] private int dashCost = 400;
@@ -31,7 +33,6 @@ public class GarageUpgradeController : MonoBehaviour
     private const string DemoCashSeededKey = "GarageDemoCashSeeded";
 
     private const int HpPerLevel = 25;
-    private const int DamagePerLevel = 2;
 
     private void OnEnable()
     {
@@ -62,7 +63,7 @@ public class GarageUpgradeController : MonoBehaviour
         SetupVehiclePreview();
         BuildDashButton();
         BuildButton("HPUpgradeButton", "MAX HP", HpLevelKey, hpCost, new Vector2(-45f, -290f));
-        BuildButton("GunUpgradeButton", "WEAPON DAMAGE", GunLevelKey, gunCost, new Vector2(345f, -290f));
+        BuildButton("GunUpgradeButton", "VEHICLE WEAPON", GunLevelKey, gunCost, new Vector2(345f, -290f));
         Refresh();
     }
 
@@ -75,9 +76,13 @@ public class GarageUpgradeController : MonoBehaviour
     public void GoToCurrentMap()
     {
         Time.timeScale = 1f;
-        string targetMap = "map1";
-        if (_selectedVehicleIndex == 1) targetMap = "map2";
-        else if (_selectedVehicleIndex >= 2) targetMap = "map3";
+        if (_selectedVehicleIndex != _maxUnlockedSector - 1)
+        {
+            RefreshVehiclePreview();
+            return;
+        }
+
+        string targetMap = $"map{_selectedVehicleIndex + 1}";
 
         // Đồng bộ map tương ứng với xe đã chọn
         PlayerPrefs.SetString("LastLevel", targetMap);
@@ -121,7 +126,7 @@ public class GarageUpgradeController : MonoBehaviour
         if (lastLevel.Equals("map2", System.StringComparison.OrdinalIgnoreCase)) initialIdx = 1;
         else if (lastLevel.Equals("map3", System.StringComparison.OrdinalIgnoreCase)) initialIdx = 2;
 
-        if (initialIdx >= _maxUnlockedSector)
+        if (initialIdx != _maxUnlockedSector - 1)
         {
             initialIdx = _maxUnlockedSector - 1;
         }
@@ -177,7 +182,9 @@ public class GarageUpgradeController : MonoBehaviour
     {
         if (_selectedVehicleIndex < 0 || _selectedVehicleIndex >= vehiclePreviewSprites.Length) return;
 
-        bool isUnlocked = _selectedVehicleIndex < _maxUnlockedSector;
+        // Only the current campaign sector's vehicle is usable. Completing it
+        // advances this value and locks the previous sector's vehicle.
+        bool isUnlocked = _selectedVehicleIndex == _maxUnlockedSector - 1;
         if (vehiclePreviewImage != null)
         {
             vehiclePreviewImage.sprite = vehiclePreviewSprites[_selectedVehicleIndex];
@@ -369,7 +376,7 @@ public class GarageUpgradeController : MonoBehaviour
     private void Purchase(string key, string title, int baseCost)
     {
         int level = PlayerPrefs.GetInt(key, 0);
-        if (level >= maxUpgradeLevel) return;
+        if (level >= GetMaxLevel(key)) return;
         int cost = baseCost * (level + 1);
         if (!TrySpendCash(cost, title))
         {
@@ -424,17 +431,34 @@ public class GarageUpgradeController : MonoBehaviour
     {
         if (button == null || label == null) return;
         int level = PlayerPrefs.GetInt(key, 0);
-        bool maxed = level >= maxUpgradeLevel;
+        int maxLevel = GetMaxLevel(key);
+        bool maxed = level >= maxLevel;
         int cost = baseCost * (level + 1);
-        string effect = key == HpLevelKey
-            ? $"+{HpPerLevel} HP"
-            : key == GunLevelKey
-                ? $"+{DamagePerLevel} DAMAGE"
-                : "+1 DASH SPEED / +0.05s";
-        label.text = maxed
-            ? $"LV {level}/{maxUpgradeLevel}  |  MAX"
-            : $"{effect} | LV {level}/{maxUpgradeLevel} | UPGRADE ${cost:N0}";
-        button.interactable = !maxed && GetCash() >= cost;
+        if (key == GunLevelKey)
+        {
+            WeaponData shownWeapon = vehicleUpgradeWeapons.Count == 0
+                ? null
+                : maxed
+                    ? vehicleUpgradeWeapons[maxLevel - 1]
+                    : vehicleUpgradeWeapons[level];
+            string weaponName = shownWeapon != null ? shownWeapon.weaponName : "MISSING WEAPON";
+            label.text = maxed
+                ? $"VEHICLE GUN: {weaponName} | LV {level}/{maxLevel} | MAX"
+                : $"NEXT VEHICLE GUN: {weaponName} | LV {level}/{maxLevel} | UPGRADE ${cost:N0}";
+        }
+        else
+        {
+            string effect = key == HpLevelKey ? $"+{HpPerLevel} HP" : "+1 DASH SPEED / +0.05s";
+            label.text = maxed
+                ? $"LV {level}/{maxLevel}  |  MAX"
+                : $"{effect} | LV {level}/{maxLevel} | UPGRADE ${cost:N0}";
+        }
+        button.interactable = !maxed && GetCash() >= cost && (key != GunLevelKey || vehicleUpgradeWeapons.Count > 0);
+    }
+
+    private int GetMaxLevel(string key)
+    {
+        return key == GunLevelKey ? vehicleUpgradeWeapons.Count : maxUpgradeLevel;
     }
 
     private static int GetCash()
