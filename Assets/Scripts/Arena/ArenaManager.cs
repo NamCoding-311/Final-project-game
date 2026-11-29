@@ -296,7 +296,13 @@ public class ArenaManager : MonoBehaviour
         ZombieBoss boss = enemyObj.GetComponent<ZombieBoss>();
         if (boss != null)
         {
-            boss.SetClampToArena(false);
+            if (_playerTransform == null) FindPlayer();
+            if (_playerTransform != null) boss.SetTarget(_playerTransform);
+
+            float halfW = arenaWidth * 0.5f - 1.2f;
+            float halfH = arenaHeight * 0.5f - 1.2f;
+            boss.SetArenaBounds(-halfW, halfW, -halfH, halfH);
+
             float bossWaveMult = 1f + Mathf.Max(0, currentWave - 5) * 0.35f;
             boss.ScaleStats(bossWaveMult, dmgMult, Mathf.Min(1.25f, spdMult));
         }

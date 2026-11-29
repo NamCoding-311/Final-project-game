@@ -399,7 +399,7 @@ MonoBehaviour:
   parallaxBackground: {fileID: 1862538252}
   stages:
   - stageName: 'STAGE 1 : INDUSTRIAL OUTSKIRTS'
-    stageDistance: 350
+    stageDistance: 300
     onFootZombieCount: 12
     zombieHpMultiplier: 1
     spawnInterval: 1.6
@@ -420,7 +420,7 @@ MonoBehaviour:
     bossHpMultiplier: 1
     bossName: TANK ZOMBIE
   - stageName: 'STAGE 2 : CONTAMINATED ZONE'
-    stageDistance: 700
+    stageDistance: 600
     onFootZombieCount: 1
     zombieHpMultiplier: 1.6
     spawnInterval: 1.1
@@ -436,7 +436,7 @@ MonoBehaviour:
       DEFEAT TANK ZOMBIE!'
     isBossStage: 1
     bossAllowRockThrow: 1
-    bossAllowCharge: 1
+    bossAllowCharge: 0
     bossHpMultiplier: 1
     bossName: TANK ZOMBIE (STAGE 2 BOSS)
   - stageName: 'STAGE 3 : APEX GROUND ZERO'
@@ -77445,7 +77445,7 @@ PrefabInstance:
       objectReference: {fileID: 1280692322}
     - target: {fileID: 2381315871009996159, guid: f65272b389c6c2c438e4423bd7082a70, type: 3}
       propertyPath: maxHP
-      value: 10000
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 2381315871009996159, guid: f65272b389c6c2c438e4423bd7082a70, type: 3}
       propertyPath: hpText
@@ -77570,6 +77570,10 @@ PrefabInstance:
       propertyPath: hpBar
       value: 
       objectReference: {fileID: 1807313195}
+    - target: {fileID: 1271624221941885574, guid: 9eafedd14ce40e2498ec8457810f4e43, type: 3}
+      propertyPath: maxHP
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 1271624221941885574, guid: 9eafedd14ce40e2498ec8457810f4e43, type: 3}
       propertyPath: hpText
       value: 

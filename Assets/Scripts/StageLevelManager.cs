@@ -199,6 +199,7 @@ public class StageLevelManager : MonoBehaviour
     {
         Zombie.OnZombieDied += HandleWaveZombieDied;
         ZombieBoss.OnBossHealthChanged += HandleBossHealthChanged;
+        ZombieBoss.OnBossEnraged += HandleBossEnraged;
         ZombieBoss.OnBossDied += HandleBossDied;
     }
 
@@ -206,6 +207,7 @@ public class StageLevelManager : MonoBehaviour
     {
         Zombie.OnZombieDied -= HandleWaveZombieDied;
         ZombieBoss.OnBossHealthChanged -= HandleBossHealthChanged;
+        ZombieBoss.OnBossEnraged -= HandleBossEnraged;
         ZombieBoss.OnBossDied -= HandleBossDied;
     }
 
@@ -614,7 +616,9 @@ public class StageLevelManager : MonoBehaviour
                     }
 
                     bossHealthBar.gameObject.SetActive(true);
-                    int expectedMaxHp = Mathf.RoundToInt(500 * currentStage.bossHpMultiplier);
+                    int expectedMaxHp = _activeBossInstance != null
+                        ? _activeBossInstance.GetMaxHealth()
+                        : Mathf.RoundToInt(600 * currentStage.bossHpMultiplier);
                     bossHealthBar.maxValue = expectedMaxHp;
                     bossHealthBar.value = 0f;
 
@@ -689,6 +693,24 @@ public class StageLevelManager : MonoBehaviour
         {
             bossHealthBar.maxValue = maxHp;
             bossHealthBar.value = currentHp;
+        }
+    }
+
+    // Xử lý khi Trùm biến hình sang Phase 2 Cuồng Nộ (< 50% HP)
+    protected virtual void HandleBossEnraged(ZombieBoss boss)
+    {
+        if (_currentState != LevelState.OnFootDefense || boss != _activeBossInstance) return;
+
+        PlayCutsceneAudio(bossRoarSound, "Assets/sound eff/boss.mp3", bossRoarVolume);
+        ShowStageAnnouncement("WARNING!\nBOSS ENRAGED // PHASE 2 UNLEASHED!", 3.5f);
+
+        if (bossHealthBar != null)
+        {
+            var nameText = bossHealthBar.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (nameText != null && !nameText.text.Contains("ENRAGED"))
+            {
+                nameText.text = $"<color=#FF4D4D>ENRAGED // {nameText.text}</color>";
+            }
         }
     }
 

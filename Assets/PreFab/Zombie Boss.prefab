@@ -251,33 +251,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZombieBoss
   bossName: Tanker
   maxHealth: 600
-  moveSpeed: 4.5
-  baseAttackDamage: 30
+  moveSpeed: 2.35
+  baseAttackDamage: 25
+  meleeStopDistance: 1.05
+  meleeCooldown: 1.15
   rockPrefab: {fileID: 1957482796656274300, guid: 26adbeaaf3d06084e90c99196450c771, type: 3}
   throwPoint: {fileID: 4576576615032031081}
-  throwCooldown: 4
-  minThrowDistance: 4.5
-  rockSpeed: 13
-  rockArcHeight: 2.5
+  throwCooldown: 3.8
+  minThrowDistance: 2.2
+  rockSpeed: 11.5
+  rockArcHeight: 2.6
   throwReleaseDelay: 0.35
-  chargeSpeed: 15
-  chargeDuration: 0.8
+  chargeSpeed: 13.5
+  chargeDuration: 0.62
   chargeCooldown: 5.5
-  chargeWindupTime: 0.5
-  chargeDamage: 45
+  chargeWindupTime: 0.65
+  postChargeRecovery: 0.45
+  chargeDamage: 40
   allowLeapSlam: 1
-  leapCooldown: 7
-  leapDuration: 0.85
-  leapHeight: 4
-  slamRadius: 3.5
-  slamDamage: 40
+  leapOnlyInPhase2: 1
+  leapCooldown: 6
+  leapDuration: 0.9
+  leapHeight: 4.2
+  slamRadius: 3
+  slamDamage: 35
   allowEnragePhase: 1
   enrageColor: {r: 1, g: 0.3, b: 0.3, a: 1}
-  enrageSpeedMultiplier: 1.25
+  enrageSpeedMultiplier: 1.28
+  enrageScaleMultiplier: 1.22
   allowRockThrow: 1
   allowChargeAttack: 1
   invertFacing: 1
-  hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
   chargeWarningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clampToArena: 1
   minArenaX: 220
